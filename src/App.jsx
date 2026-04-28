@@ -27,8 +27,8 @@ const statusOptions = {
   campus: { label: 'On Campus', color: 'bg-purple-500', icon: <Icons.Building /> }
 };
 
-// Use an environment variable for the API URL if available, else fallback to localhost for dev
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+// Use an empty string so the app automatically uses relative paths in production (Render)
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 // --- COMMAND REMOTE COMPONENT ---
 const CommandRemote = () => {
