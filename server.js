@@ -48,7 +48,8 @@ app.post('/api/state', (req, res) => {
 const distPath = join(__dirname, 'dist');
 if (fs.existsSync(distPath)) {
   app.use(express.static(distPath));
-  app.get('*', (req, res) => {
+  // Catch-all for React Router (Compatible with Express 5)
+  app.use((req, res) => {
     res.sendFile(join(distPath, 'index.html'));
   });
 } else {
